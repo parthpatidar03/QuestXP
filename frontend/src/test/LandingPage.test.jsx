@@ -1,7 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { BrowserRouter } from 'react-router-dom';
 import { describe, it, expect, vi } from 'vitest';
-import { HelmetProvider } from 'react-helmet-async';
 import { act } from 'react';
 import LandingPage from '../pages/LandingPage';
 
@@ -17,11 +16,9 @@ describe('LandingPage Smoke Test', () => {
 
         await act(async () => {
             render(
-                <HelmetProvider>
-                    <BrowserRouter>
-                        <LandingPage />
-                    </BrowserRouter>
-                </HelmetProvider>
+                <BrowserRouter>
+                    <LandingPage />
+                </BrowserRouter>
             );
         });
         
@@ -33,11 +30,9 @@ describe('LandingPage Smoke Test', () => {
     it('renders CTA buttons', async () => {
         await act(async () => {
             render(
-                <HelmetProvider>
-                    <BrowserRouter>
-                        <LandingPage />
-                    </BrowserRouter>
-                </HelmetProvider>
+                <BrowserRouter>
+                    <LandingPage />
+                </BrowserRouter>
             );
         });
         

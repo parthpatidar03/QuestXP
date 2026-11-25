@@ -2,6 +2,7 @@
 import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
 import { visualizer } from 'rollup-plugin-visualizer';
+import seoPrerender from './seo/prerender.js';
 
 // T064 — Vite dev proxy + CORS final config
 // In dev, all /api requests are proxied to the backend (avoids CORS).
@@ -13,6 +14,7 @@ export default defineConfig(({ mode }) => {
   return {
     plugins: [
       react(),
+      seoPrerender(),
       visualizer({
         filename: 'stats.html',
         open: false,

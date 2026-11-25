@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import api from '../services/api';
-import { Helmet } from 'react-helmet-async';
 import { motion } from 'framer-motion';
 import { Link, useNavigate } from 'react-router-dom';
 import {
@@ -141,70 +140,6 @@ const LandingPage = () => {
 
     return (
         <div className="min-h-screen bg-bg relative flex flex-col">
-            <Helmet>
-                <title>QuestXP — Gamified Learning from YouTube Playlists | AI Quizzes, XP, Streaks</title>
-                <meta name="description" content="QuestXP turns any YouTube playlist into a structured course with AI-generated quizzes, notes, and study roadmaps. Earn XP, level up, build streaks, and learn with friends in private squads." />
-                <meta name="keywords" content="QuestXP, gamified learning, YouTube to course, AI study assistant, study roadmap, XP, study streak, learning platform India, AI quiz generator, coding roadmap" />
-                <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
-                <meta name="author" content="Parth Patidar" />
-                <link rel="canonical" href="https://questxp.in/" />
-
-                {/* Open Graph / Facebook */}
-                <meta property="og:type" content="website" />
-                <meta property="og:site_name" content="QuestXP" />
-                <meta property="og:url" content="https://questxp.in/" />
-                <meta property="og:title" content="QuestXP — Gamified Learning from YouTube Playlists" />
-                <meta property="og:description" content="Turn any YouTube playlist into a structured course with AI quizzes, notes, and a study roadmap. Earn XP and level up." />
-                <meta property="og:image" content="https://questxp.in/og-image.png" />
-                <meta property="og:image:alt" content="QuestXP — A gamified learning dashboard" />
-                <meta property="og:locale" content="en_IN" />
-
-                {/* Twitter */}
-                <meta name="twitter:card" content="summary_large_image" />
-                <meta name="twitter:url" content="https://questxp.in/" />
-                <meta name="twitter:title" content="QuestXP — Gamified Learning from YouTube Playlists" />
-                <meta name="twitter:description" content="AI quizzes, structured roadmaps, XP & streaks. Built for serious self-learners in India." />
-                <meta name="twitter:image" content="https://questxp.in/og-image.png" />
-
-                {/* Structured data — gives Google rich-result eligibility. */}
-                <script type="application/ld+json">{JSON.stringify({
-                    '@context': 'https://schema.org',
-                    '@type': 'SoftwareApplication',
-                    'name': 'QuestXP',
-                    'applicationCategory': 'EducationalApplication',
-                    'operatingSystem': 'Web',
-                    'url': 'https://questxp.in/',
-                    'description': 'Gamified learning platform that converts YouTube playlists into structured courses with AI-generated quizzes, notes, and study roadmaps.',
-                    'offers': { '@type': 'Offer', 'price': '0', 'priceCurrency': 'INR' },
-                    'creator': {
-                        '@type': 'Person',
-                        'name': 'Parth Patidar',
-                        'url': 'https://www.linkedin.com/in/patidar-parth/',
-                    },
-                })}</script>
-                <script type="application/ld+json">{JSON.stringify({
-                    '@context': 'https://schema.org',
-                    '@type': 'Organization',
-                    'name': 'QuestXP',
-                    'url': 'https://questxp.in/',
-                    'logo': 'https://questxp.in/favicon.png',
-                    'sameAs': [
-                        'https://www.linkedin.com/in/patidar-parth/',
-                        'https://github.com/parthpatidar03',
-                    ],
-                })}</script>
-                <script type="application/ld+json">{JSON.stringify({
-                    '@context': 'https://schema.org',
-                    '@type': 'WebSite',
-                    'url': 'https://questxp.in/',
-                    'name': 'QuestXP',
-                    'potentialAction': {
-                        '@type': 'SearchAction',
-                        'target': 'https://questxp.in/?q={search_term_string}',
-                        'query-input': 'required name=search_term_string',
-                    },
-                })}</script>
-            </Helmet>
 
             <header className="sticky top-0 z-50 w-full px-3 sm:px-5 pt-3 pb-1">
                 <div className="max-w-screen-xl mx-auto clay rounded-clay-lg px-3 sm:px-5 h-16 flex items-center justify-between gap-4">
