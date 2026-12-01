@@ -128,7 +128,7 @@ const Auth = () => {
                     <div className="w-16 h-16 clay rounded-clay flex items-center justify-center mb-4 ">
                         <img src="/logo-mark.webp" alt="QuestXP Logo" className="w-10 h-10 object-contain" />
                     </div>
-                    <h1 className="text-text-primary font-display font-bold text-3xl tracking-tight">QuestXP</h1>
+                    <p className="text-text-primary font-display font-bold text-3xl tracking-tight">QuestXP</p>
                 </div>
 
                 <div className="relative z-10 w-full max-w-[400px]">

@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import api from '../services/api';
-import { Helmet } from 'react-helmet-async';
 import { motion } from 'framer-motion';
 import { Link, useNavigate } from 'react-router-dom';
 import {
@@ -20,7 +19,7 @@ import {
     Flame,
 } from 'lucide-react';
 import FeedbackModal from '../components/FeedbackModal';
-import VideoModal from '../components/VideoModal';
+import LaunchVideo from '../components/Landing/LaunchVideo';
 
 import Footer from '../components/ui/Footer';
 import LeaderboardPodium from '../components/Dashboard/LeaderboardPodium';
@@ -45,7 +44,6 @@ const LandingPage = () => {
     const [isDark, setIsDark] = useState(document.documentElement.classList.contains('dark'));
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const [feedbackOpen, setFeedbackOpen] = useState(false);
-    const [videoOpen, setVideoOpen] = useState(false);
     const [heroUrl, setHeroUrl] = useState('');
     // Stats loaded from /api/public/stats. Fallback ensures metrics bar
     // is ALWAYS visible — API data overwrites on success.
@@ -141,70 +139,6 @@ const LandingPage = () => {
 
     return (
         <div className="min-h-screen bg-bg relative flex flex-col">
-            <Helmet>
-                <title>QuestXP — Gamified Learning from YouTube Playlists | AI Quizzes, XP, Streaks</title>
-                <meta name="description" content="QuestXP turns any YouTube playlist into a structured course with AI-generated quizzes, notes, and study roadmaps. Earn XP, level up, build streaks, and learn with friends in private squads." />
-                <meta name="keywords" content="QuestXP, gamified learning, YouTube to course, AI study assistant, study roadmap, XP, study streak, learning platform India, AI quiz generator, coding roadmap" />
-                <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
-                <meta name="author" content="Parth Patidar" />
-                <link rel="canonical" href="https://questxp.in/" />
-
-                {/* Open Graph / Facebook */}
-                <meta property="og:type" content="website" />
-                <meta property="og:site_name" content="QuestXP" />
-                <meta property="og:url" content="https://questxp.in/" />
-                <meta property="og:title" content="QuestXP — Gamified Learning from YouTube Playlists" />
-                <meta property="og:description" content="Turn any YouTube playlist into a structured course with AI quizzes, notes, and a study roadmap. Earn XP and level up." />
-                <meta property="og:image" content="https://questxp.in/og-image.png" />
-                <meta property="og:image:alt" content="QuestXP — A gamified learning dashboard" />
-                <meta property="og:locale" content="en_IN" />
-
-                {/* Twitter */}
-                <meta name="twitter:card" content="summary_large_image" />
-                <meta name="twitter:url" content="https://questxp.in/" />
-                <meta name="twitter:title" content="QuestXP — Gamified Learning from YouTube Playlists" />
-                <meta name="twitter:description" content="AI quizzes, structured roadmaps, XP & streaks. Built for serious self-learners in India." />
-                <meta name="twitter:image" content="https://questxp.in/og-image.png" />
-
-                {/* Structured data — gives Google rich-result eligibility. */}
-                <script type="application/ld+json">{JSON.stringify({
-                    '@context': 'https://schema.org',
-                    '@type': 'SoftwareApplication',
-                    'name': 'QuestXP',
-                    'applicationCategory': 'EducationalApplication',
-                    'operatingSystem': 'Web',
-                    'url': 'https://questxp.in/',
-                    'description': 'Gamified learning platform that converts YouTube playlists into structured courses with AI-generated quizzes, notes, and study roadmaps.',
-                    'offers': { '@type': 'Offer', 'price': '0', 'priceCurrency': 'INR' },
-                    'creator': {
-                        '@type': 'Person',
-                        'name': 'Parth Patidar',
-                        'url': 'https://www.linkedin.com/in/patidar-parth/',
-                    },
-                })}</script>
-                <script type="application/ld+json">{JSON.stringify({
-                    '@context': 'https://schema.org',
-                    '@type': 'Organization',
-                    'name': 'QuestXP',
-                    'url': 'https://questxp.in/',
-                    'logo': 'https://questxp.in/favicon.png',
-                    'sameAs': [
-                        'https://www.linkedin.com/in/patidar-parth/',
-                        'https://github.com/parthpatidar03',
-                    ],
-                })}</script>
-                <script type="application/ld+json">{JSON.stringify({
-                    '@context': 'https://schema.org',
-                    '@type': 'WebSite',
-                    'url': 'https://questxp.in/',
-                    'name': 'QuestXP',
-                    'potentialAction': {
-                        '@type': 'SearchAction',
-                        'target': 'https://questxp.in/?q={search_term_string}',
-                        'query-input': 'required name=search_term_string',
-                    },
-                })}</script>
-            </Helmet>
 
             <header className="sticky top-0 z-50 w-full px-3 sm:px-5 pt-3 pb-1">
                 <div className="max-w-screen-xl mx-auto clay rounded-clay-lg px-3 sm:px-5 h-16 flex items-center justify-between gap-4">
@@ -450,6 +384,30 @@ const LandingPage = () => {
                         </div>
                     </section>
                 )}
+
+                {/* ── Launch video ─────────────────────────────────────── */}
+                <section id="watch" className="max-w-screen-xl mx-auto px-4 sm:px-6 py-12">
+                    <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+                        <Reveal y={30}>
+                            <div className="clay-sunk-sm inline-flex items-center gap-2 px-3.5 py-2 rounded-full mb-6 text-xs font-bold text-primary uppercase tracking-widest">
+                                <Play className="w-4 h-4" />
+                                20-second tour
+                            </div>
+                            <h2 className="text-3xl sm:text-5xl font-display font-bold text-text-primary mb-6 leading-[1.1]">
+                                See QuestXP in <span className="text-primary">20 seconds</span>
+                            </h2>
+                            <p className="text-text-secondary text-lg leading-relaxed">
+                                The playlist you saved and never finished. Paste one link, and it becomes a course
+                                with chapters, XP and a daily plan that keeps you going.
+                            </p>
+                        </Reveal>
+                        <Reveal y={40} scale={0.96} className="flex justify-center">
+                            <div className="clay rounded-clay-xl p-2 w-full max-w-[360px]">
+                                <LaunchVideo />
+                            </div>
+                        </Reveal>
+                    </div>
+                </section>
 
                 {/* ── Multiple playlists → single course ───────────────── */}
                 <section className="max-w-screen-xl mx-auto px-4 sm:px-6 py-8">
@@ -736,11 +694,6 @@ const LandingPage = () => {
 
             <Footer onOpenFeedback={() => setFeedbackOpen(true)} />
             <FeedbackModal isOpen={feedbackOpen} onClose={() => setFeedbackOpen(false)} contextPage="Landing Page" />
-            <VideoModal
-                isOpen={videoOpen}
-                onClose={() => setVideoOpen(false)}
-                videoUrl="https://vimeo.com/1191279081?share=copy&fl=sv&fe=ci#t=0"
-            />
         </div>
     );
 };

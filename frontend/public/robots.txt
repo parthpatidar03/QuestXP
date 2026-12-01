@@ -1,7 +1,5 @@
 User-agent: *
 Allow: /
-Allow: /login
-Allow: /register
 
 # Private app surface — keep out of search results.
 Disallow: /api/
@@ -21,4 +19,4 @@ Disallow: /join/
 # Don't waste crawl budget on legacy query strings.
 Disallow: /*?*
 
-Sitemap: https://questxp.in/sitemap.xml
+Sitemap: https://www.questxp.in/sitemap.xml

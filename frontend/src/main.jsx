@@ -5,7 +5,6 @@ import './index.css';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Analytics } from '@vercel/analytics/react';
 
-import { HelmetProvider } from 'react-helmet-async';
 import { installGlobalHandlers } from './utils/clientLogger';
 
 // Install before anything else so we catch errors in early bootstrap.
@@ -48,11 +47,9 @@ if (!GOOGLE_CLIENT_ID) {
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
-    <HelmetProvider>
-      <QueryClientProvider client={queryClient}>
-        <App />
-        <Analytics />
-      </QueryClientProvider>
-    </HelmetProvider>
+    <QueryClientProvider client={queryClient}>
+      <App />
+      <Analytics />
+    </QueryClientProvider>
   </React.StrictMode>,
 );
