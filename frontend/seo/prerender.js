@@ -45,7 +45,7 @@ const jsonLd = {
             description: 'A saved YouTube playlist becomes a QuestXP course with chapters, XP and a daily study plan.',
             thumbnailUrl: `${SITE}/videos/questxp-launch-poster.webp`,
             contentUrl: `${SITE}/videos/questxp-launch.mp4`,
-            uploadDate: '2026-12-01',
+            uploadDate: '2026-12-01T00:00:00+05:30',
             duration: 'PT20S',
             publisher: { '@id': `${SITE}/#org` },
         },
@@ -59,6 +59,7 @@ const PUBLIC_PAGES = [
     {
         path: '/',
         file: 'index.html',
+        chunk: '/src/pages/LandingPage.jsx',
         title: 'QuestXP — Turn YouTube Playlists into Gamified Courses',
         description: 'Turn any YouTube playlist into a structured course with AI quizzes, notes and a day-by-day study roadmap. Earn XP, keep streaks and learn with friends. Free.',
         jsonLd,
@@ -78,6 +79,7 @@ ${section('Paste a playlist. Get your first quest.', 'Free while the content is 
     {
         path: '/login',
         file: 'login.html',
+        chunk: '/src/pages/Auth.jsx',
         title: 'Sign in — QuestXP',
         description: 'Sign in to QuestXP to pick up your courses, streaks and study roadmap. Email or Google sign-in.',
         body: `<main class="min-h-screen bg-bg px-4 pt-24 text-center">
@@ -116,9 +118,20 @@ function headTags(page) {
     return tags.join('\n    ');
 }
 
-function renderPage(shell, page) {
+// The page's own lazy chunk (and the chunks it imports) start downloading with the HTML, so the
+// static copy hands over to the real page without a long loading spinner in between.
+function preloads(shell, bundle, page) {
+    const chunk = Object.values(bundle).find((c) => c.type === 'chunk' && c.facadeModuleId?.replace(/\\/g, '/').endsWith(page.chunk));
+    if (!chunk) return '';
+    return [chunk.fileName, ...chunk.imports]
+        .filter((f) => !shell.includes(f))
+        .map((f) => `\n    <link rel="modulepreload" crossorigin href="/${f}" />`)
+        .join('');
+}
+
+function renderPage(shell, page, preload) {
     return shell
-        .replace(/<title>[^<]*<\/title>/, `<title>${esc(page.title)}</title>\n    ${headTags(page)}`)
+        .replace(/<title>[^<]*<\/title>/, `<title>${esc(page.title)}</title>\n    ${headTags(page)}${preload}`)
         .replace(ROOT, `<div id="root">${page.body}</div>`);
 }
 
@@ -139,7 +152,7 @@ export default function seoPrerender() {
             }
             this.emitFile({ type: 'asset', fileName: 'app.html', source: renderAppShell(shell) });
             for (const page of PUBLIC_PAGES) {
-                const html = renderPage(shell, page);
+                const html = renderPage(shell, page, preloads(shell, bundle, page));
                 if (page.file === 'index.html') index.source = html;
                 else this.emitFile({ type: 'asset', fileName: page.file, source: html });
             }
