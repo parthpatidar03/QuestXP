@@ -15,6 +15,7 @@ const jsonLd = {
             '@type': 'Organization',
             '@id': `${SITE}/#org`,
             name: 'QuestXP',
+            alternateName: 'Quest XP',
             url: `${SITE}/`,
             logo: `${SITE}/favicon.png`,
             sameAs: ['https://www.linkedin.com/in/patidar-parth/', 'https://github.com/parthpatidar03'],
@@ -23,6 +24,7 @@ const jsonLd = {
             '@type': 'WebSite',
             '@id': `${SITE}/#website`,
             name: 'QuestXP',
+            alternateName: 'Quest XP',
             url: `${SITE}/`,
             publisher: { '@id': `${SITE}/#org` },
         },
@@ -36,6 +38,16 @@ const jsonLd = {
             offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
             publisher: { '@id': `${SITE}/#org` },
             creator: { '@type': 'Person', name: 'Parth Patidar', url: 'https://www.linkedin.com/in/patidar-parth/' },
+        },
+        {
+            '@type': 'VideoObject',
+            name: 'QuestXP in 20 seconds',
+            description: 'A saved YouTube playlist becomes a QuestXP course with chapters, XP and a daily study plan.',
+            thumbnailUrl: `${SITE}/videos/questxp-launch-poster.webp`,
+            contentUrl: `${SITE}/videos/questxp-launch.mp4`,
+            uploadDate: '2026-12-01',
+            duration: 'PT20S',
+            publisher: { '@id': `${SITE}/#org` },
         },
     ],
 };
@@ -54,6 +66,7 @@ const PUBLIC_PAGES = [
 <h1 class="text-4xl sm:text-6xl font-display font-bold text-text-primary leading-[1.08] tracking-tight mb-6">Turn YouTube playlists into courses you can actually finish.</h1>
 <p class="text-lg sm:text-xl text-text-secondary font-semibold max-w-[46ch] mx-auto mb-4">YouTube has the content. QuestXP gives it the structure, gamification, and personalization you need to finish.</p>
 <p class="text-sm font-semibold text-text-muted"><a href="/login">Sign in</a> · Free — no card, no sign-in to try.</p>
+${section('See QuestXP in 20 seconds', 'The playlist you saved and never finished. Paste one link, and it becomes a course with chapters, XP and a daily plan that keeps you going.')}
 ${section('Multiple playlists, single course', 'The definitive workspace for technical mastery.')}
 ${section('Master any subject with dynamic roadmaps', 'Visual learning paths that keep you on track. Transform complex topics into structured modules and master anything faster.')}
 ${section('Your proactive Focus Guardian', 'Our Guardian detects when you drift away and sends a personalized nudge to keep you on mission.')}

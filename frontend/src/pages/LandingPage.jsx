@@ -19,7 +19,7 @@ import {
     Flame,
 } from 'lucide-react';
 import FeedbackModal from '../components/FeedbackModal';
-import VideoModal from '../components/VideoModal';
+import LaunchVideo from '../components/Landing/LaunchVideo';
 
 import Footer from '../components/ui/Footer';
 import LeaderboardPodium from '../components/Dashboard/LeaderboardPodium';
@@ -44,7 +44,6 @@ const LandingPage = () => {
     const [isDark, setIsDark] = useState(document.documentElement.classList.contains('dark'));
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const [feedbackOpen, setFeedbackOpen] = useState(false);
-    const [videoOpen, setVideoOpen] = useState(false);
     const [heroUrl, setHeroUrl] = useState('');
     // Stats loaded from /api/public/stats. Fallback ensures metrics bar
     // is ALWAYS visible — API data overwrites on success.
@@ -386,6 +385,30 @@ const LandingPage = () => {
                     </section>
                 )}
 
+                {/* ── Launch video ─────────────────────────────────────── */}
+                <section id="watch" className="max-w-screen-xl mx-auto px-4 sm:px-6 py-12">
+                    <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+                        <Reveal y={30}>
+                            <div className="clay-sunk-sm inline-flex items-center gap-2 px-3.5 py-2 rounded-full mb-6 text-xs font-bold text-primary uppercase tracking-widest">
+                                <Play className="w-4 h-4" />
+                                20-second tour
+                            </div>
+                            <h2 className="text-3xl sm:text-5xl font-display font-bold text-text-primary mb-6 leading-[1.1]">
+                                See QuestXP in <span className="text-primary">20 seconds</span>
+                            </h2>
+                            <p className="text-text-secondary text-lg leading-relaxed">
+                                The playlist you saved and never finished. Paste one link, and it becomes a course
+                                with chapters, XP and a daily plan that keeps you going.
+                            </p>
+                        </Reveal>
+                        <Reveal y={40} scale={0.96} className="flex justify-center">
+                            <div className="clay rounded-clay-xl p-2 w-full max-w-[360px]">
+                                <LaunchVideo />
+                            </div>
+                        </Reveal>
+                    </div>
+                </section>
+
                 {/* ── Multiple playlists → single course ───────────────── */}
                 <section className="max-w-screen-xl mx-auto px-4 sm:px-6 py-8">
                     <div className="relative clay rounded-clay-xl py-14 px-6 flex flex-col items-center justify-center">
@@ -671,11 +694,6 @@ const LandingPage = () => {
 
             <Footer onOpenFeedback={() => setFeedbackOpen(true)} />
             <FeedbackModal isOpen={feedbackOpen} onClose={() => setFeedbackOpen(false)} contextPage="Landing Page" />
-            <VideoModal
-                isOpen={videoOpen}
-                onClose={() => setVideoOpen(false)}
-                videoUrl="https://vimeo.com/1191279081?share=copy&fl=sv&fe=ci#t=0"
-            />
         </div>
     );
 };
