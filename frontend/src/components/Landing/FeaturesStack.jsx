@@ -1,12 +1,12 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Sparkles, ShieldCheck, Trophy, PenTool, Users } from 'lucide-react';
+import { Map, ShieldCheck, Trophy, PenTool, Users } from 'lucide-react';
 
 const features = [
     {
         title: "AI Adaptive Roadmaps",
         desc: "Missed a day? Hit +. QuestXP instantly recalculates your entire study path in real-time to keep you on track.",
-        icon: <Sparkles className="w-12 h-12 text-white" />,
+        icon: <Map className="w-12 h-12 text-white" />,
         from: '#FF6156', to: '#C82A20'
     },
     {

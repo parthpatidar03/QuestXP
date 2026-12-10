@@ -1,11 +1,11 @@
 import React, { useEffect, useMemo, useState } from "react";
 import Particles, { initParticlesEngine } from "@tsparticles/react";
 import { loadFull } from "tsparticles";
-import { Sparkle } from "lucide-react";
+import { Plus } from "lucide-react";
 
 const options = {
-  key: "star",
-  name: "Star",
+  key: "particles",
+  name: "Particles",
   particles: {
     number: {
       value: 20,
@@ -17,12 +17,7 @@ const options = {
       value: ["#7c3aed", "#bae6fd", "#a78bfa", "#93c5fd", "#0284c7", "#fafafa", "#38bdf8"],
     },
     shape: {
-      type: "star",
-      options: {
-        star: {
-          sides: 4,
-        },
-      },
+      type: "circle",
     },
     opacity: {
       value: 0.8,
@@ -130,19 +125,7 @@ export default function AiGenerateButton({ isSubmitting = false }) {
       onMouseLeave={() => setIsHovering(false)}
     >
       <div className="relative flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-blue-400 via-blue-500 to-purple-500 px-4 py-3 text-white">
-        <Sparkle className="size-6 -translate-y-0.5 animate-sparkle fill-white" />
-        <Sparkle
-          style={{ animationDelay: "1s" }}
-          className="absolute bottom-2.5 left-8 z-20 size-2 rotate-12 animate-sparkle fill-white"
-        />
-        <Sparkle
-          style={{ animationDelay: "1.5s", animationDuration: "2.5s" }}
-          className="absolute left-10 top-2.5 size-1 -rotate-12 animate-sparkle fill-white"
-        />
-        <Sparkle
-          style={{ animationDelay: "0.5s", animationDuration: "2.5s" }}
-          className="absolute left-6 top-3 size-1.5 animate-sparkle fill-white"
-        />
+        <Plus className="w-5 h-5 stroke-[2.5]" />
 
         <span className="font-semibold text-base">{isSubmitting ? 'Creating course...' : 'Generate course'}</span>
       </div>

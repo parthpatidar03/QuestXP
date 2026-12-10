@@ -1,6 +1,8 @@
 import React, { useEffect, lazy, Suspense } from 'react';
 import toast, { Toaster } from 'react-hot-toast';
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import Lenis from 'lenis';
+import 'lenis/dist/lenis.css';
 import useAuthStore from './store/useAuthStore';
 import ErrorBoundary from './components/ErrorBoundary';
 import OfflineBanner from './components/OfflineBanner';
@@ -203,6 +205,28 @@ const AppContent = () => {
 };
 
 const App = () => {
+    useEffect(() => {
+        const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
+        if (prefersReducedMotion) return undefined;
+
+        const lenis = new Lenis({
+            autoRaf: true,
+            duration: 1.1,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            orientation: 'vertical',
+            gestureOrientation: 'vertical',
+            smoothWheel: true,
+            wheelMultiplier: 1,
+            touchMultiplier: 2,
+            allowNestedScroll: true,
+            infinite: false,
+        });
+
+        return () => {
+            lenis.destroy();
+        };
+    }, []);
+
     return (
         <BrowserRouter>
             <AppContent />

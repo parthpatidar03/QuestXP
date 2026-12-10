@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Bot, Sparkles } from 'lucide-react';
+import { Bot } from 'lucide-react';
 
 /**
  * Premium AI Loading State Component
@@ -50,7 +50,6 @@ const AILoadingState = ({ progress, status, title, icon }) => {
             {/* Title & Status */}
             <div className="space-y-2 mb-10">
                 <h3 className="text-xl font-display font-black text-text-primary tracking-tight flex items-center justify-center gap-2">
-                    <Sparkles className="w-5 h-5 text-primary animate-pulse" />
                     {title}
                 </h3>
                 <p className="text-sm font-medium text-text-muted uppercase tracking-[0.2em]">

@@ -9,6 +9,7 @@ import TimelineSidebar from '../components/Player/TimelineSidebar';
 import QuizTab from '../components/Lecture/QuizTab';
 import DoubtChatbot from '../components/Lecture/DoubtChatbot';
 import useGamificationStore from '../store/useGamificationStore';
+import XPCurrency from '../components/XPCurrency';
 import { ArrowLeft, CheckCircle2, ChevronRight, ChevronLeft, X } from 'lucide-react';
 import { useLectureStatus } from '../hooks/useLectureStatus';
 import { shootConfetti } from '../utils/confetti';
@@ -18,17 +19,17 @@ const Player = () => {
     const { courseId, lectureId } = useParams();
     const navigate = useNavigate();
     const location = useLocation();
-    const { addXPToast, applyAward } = useGamificationStore();
+    const { applyAward } = useGamificationStore();
     const shouldStartQuiz = useMemo(() => new URLSearchParams(location.search).get('startQuiz') === 'true', [location.search]);
 
     const [course, setCourse] = useState(null);
     const [progress, setProgress] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
-    const [showCompletionCard, setShowCompletionCard] = useState(false);
+    const [completionNotice, setCompletionNotice] = useState(null);
+    const [isNoticeHovered, setIsNoticeHovered] = useState(false);
     const [quizAutoStart, setQuizAutoStart] = useState(false);
     const [lectureAiStatus, setLectureAiStatus] = useState(null);
-    const [xpEarned, setXpEarned] = useState(null); // golden XP toast value
     const [seekTo, setSeekTo] = useState(null);
     const [isMobile, setIsMobile] = useState(() => (typeof window !== 'undefined' ? window.innerWidth < 640 : false));
     
@@ -79,10 +80,10 @@ const Player = () => {
             }
         };
         fetchCourse();
-        setShowCompletionCard(false);
+        setCompletionNotice(null);
+        setIsNoticeHovered(false);
         setQuizAutoStart(false);
         setLectureAiStatus(null);
-        setXpEarned(null);
         setSeekTo(null);
         currentTimeRef.current = 0;
         lastSavedPositionRef.current = 0;
@@ -241,13 +242,10 @@ const Player = () => {
                 completionPct: data?.completionPct ?? prev?.completionPct
             }));
 
+            setCompletionNotice({ xp });
             if (xp > 0) {
-                setXpEarned(xp);
-                setShowCompletionCard(true);
-                addXPToast(xp, 'Video Complete');
+                applyAward({ xpEarned: xp }, { showToast: false });
                 shootConfetti();
-            } else {
-                addXPToast(0, 'Video Complete');
             }
 
             broadcastProgressUpdate();
@@ -290,14 +288,13 @@ const Player = () => {
 
     useEffect(() => {
         const handleMissionComplete = (e) => {
-            const { xpEarned, lectureId: completedLecId } = e.detail;
-            setXpEarned(xpEarned);
-            setShowCompletionCard(true);
+            const { xpEarned = 0, lectureId: completedLecId } = e.detail || {};
+            setCompletionNotice({ xp: xpEarned });
 
             // Optimistic XP bump so NavBar updates immediately — no waiting for
             // the server. We still reconcile with /gamification/profile below.
             if (xpEarned > 0) {
-                applyAward({ xpEarned });
+                applyAward({ xpEarned }, { showToast: false });
                 shootConfetti();
             }
 
@@ -331,30 +328,21 @@ const Player = () => {
         };
     }, [applyAward]);
 
-    // Request notification permission on page load
+    // Auto-dismiss single completion notice (pauses while hovered)
     useEffect(() => {
-        if ('Notification' in window && Notification.permission === 'default') {
-            Notification.requestPermission().catch(() => {});
-        }
-    }, []);
+        if (!completionNotice || isNoticeHovered) return;
+        const timer = setTimeout(() => setCompletionNotice(null), 5000);
+        return () => clearTimeout(timer);
+    }, [completionNotice, isNoticeHovered]);
 
-    // Auto-exit fullscreen and trigger browser system notification on mission completion
+    // Auto-exit fullscreen on mission completion so the user sees the notification and quiz
     useEffect(() => {
-        if (showCompletionCard) {
-            if (document.fullscreenElement) {
-                document.exitFullscreen().catch((err) => {
-                    console.warn("[Player] Auto-exit fullscreen failed:", err);
-                });
-            }
-            // Trigger desktop notification if allowed
-            if ('Notification' in window && Notification.permission === 'granted') {
-                new Notification("QuestXP: Mission Completed! 🏆", {
-                    body: `You earned +${xpEarned || 50} XP! Exit fullscreen to claim your rewards!`,
-                    icon: '/favicon.png'
-                });
-            }
+        if (completionNotice && document.fullscreenElement) {
+            document.exitFullscreen().catch((err) => {
+                console.warn("[Player] Auto-exit fullscreen failed:", err);
+            });
         }
-    }, [showCompletionCard, xpEarned]);
+    }, [completionNotice]);
 
     const handleVideoEnd = () => {
         setQuizAutoStart(true);
@@ -377,11 +365,6 @@ const PLAYER_THEME = {
     patternFill: 'var(--color-primary)',
     progressTrack: 'var(--color-surface-2)',
     shadow: '0 8px 32px rgba(0, 255, 128, 0.1)',
-    completionBg: 'var(--color-surface)',
-    completionBorder: '1px solid var(--color-primary)',
-    completionBtnBg: 'var(--color-surface-2)',
-    completionBtnBorder: 'var(--color-border)',
-    completionBtnText: 'var(--color-text-secondary)',
     primary: 'var(--color-primary)', // #00FF80 style
 };
 
@@ -412,6 +395,61 @@ const PLAYER_THEME = {
                     className="h-full transition-all duration-500 shadow-[0_0_8px_var(--color-primary)]"
                     style={{ width: `${((currentLectureIndex + 1) / allLectures.length) * 100}%`, background: 'var(--color-primary)' }}
                 />
+            </div>
+
+            {/* Single minimalist completion notification */}
+            <div className="fixed top-2 inset-x-0 z-[120] flex justify-center px-3 pointer-events-none">
+                <AnimatePresence>
+                    {completionNotice && (
+                        <motion.div
+                            role="status"
+                            aria-live="polite"
+                            initial={{ opacity: 0, y: -12, scale: 0.96 }}
+                            animate={{ opacity: 1, y: 0, scale: 1 }}
+                            exit={{ opacity: 0, y: -8, scale: 0.96 }}
+                            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                            onMouseEnter={() => setIsNoticeHovered(true)}
+                            onMouseLeave={() => setIsNoticeHovered(false)}
+                            className="pointer-events-auto clay-sm bg-surface border border-border rounded-full pl-2.5 pr-1.5 py-1.5 flex items-center gap-2 sm:gap-2.5 max-w-full shadow-card"
+                        >
+                            <div className="w-6 h-6 rounded-full bg-success/15 flex items-center justify-center shrink-0">
+                                <CheckCircle2 className="w-3.5 h-3.5 text-success" />
+                            </div>
+
+                            <span className="text-xs font-bold text-text-primary tracking-tight truncate min-w-0">
+                                Mission Complete
+                            </span>
+
+                            {completionNotice.xp > 0 && (
+                                <span className="inline-flex items-center gap-1 clay-sunk-sm rounded-full px-2 py-0.5 shrink-0">
+                                    <XPCurrency amount={completionNotice.xp} size="xs" sign="+" />
+                                    <span aria-hidden="true" className="text-[10px] font-mono font-bold text-gold">XP</span>
+                                </span>
+                            )}
+
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    setCompletionNotice(null);
+                                    handleNextLecture();
+                                }}
+                                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-primary hover:bg-primary-hover text-white text-[11px] font-bold tracking-wide transition-transform duration-150 ease-clay active:scale-[0.97] shrink-0 cursor-pointer"
+                            >
+                                <span>{nextLecture ? 'Next' : 'Finish'}</span>
+                                <ChevronRight className="w-3.5 h-3.5 stroke-[2.5]" />
+                            </button>
+
+                            <button
+                                type="button"
+                                onClick={() => setCompletionNotice(null)}
+                                aria-label="Dismiss completion notification"
+                                className="w-6 h-6 rounded-full flex items-center justify-center text-text-muted hover:text-text-primary hover:bg-surface-2 transition-colors active:scale-[0.95] shrink-0 cursor-pointer"
+                            >
+                                <X className="w-3.5 h-3.5" />
+                            </button>
+                        </motion.div>
+                    )}
+                </AnimatePresence>
             </div>
 
             {/* Header - Premium Navigation */}
@@ -481,106 +519,6 @@ const PLAYER_THEME = {
                                 />
                             </div>
                         </div>
-
-                        {/* XP Earned floating toast */}
-                        <AnimatePresence>
-                            {xpEarned && (
-                                <motion.div
-                                    key="xp-toast"
-                                    initial={{ opacity: 0, y: 0, scale: 0.8 }}
-                                    animate={{ opacity: 1, y: -20, scale: 1 }}
-                                    exit={{ opacity: 0, y: -60, scale: 0.9 }}
-                                    transition={{ duration: 0.4 }}
-                                    className="absolute top-3 sm:top-8 right-3 sm:right-8 flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full font-black text-sm sm:text-lg pointer-events-none bg-gold/20 border border-gold/60 text-gold shadow-[0_0_20px_rgba(255,200,0,0.4)]"
-                                >
-                                    <img src="/logo-mark.webp" alt="" className="w-4 h-4 sm:w-5 sm:h-5 object-contain" /> +{xpEarned} XP
-                                </motion.div>
-                            )}
-                        </AnimatePresence>
-
-                        {/* Completion Card */}
-                        <AnimatePresence>
-                            {showCompletionCard && (
-                                <motion.div
-                                    initial={{ y: 80, opacity: 0 }}
-                                    animate={{ y: 0, opacity: 1 }}
-                                    exit={{ y: 80, opacity: 0 }}
-                                    transition={{ type: 'spring', damping: 20, stiffness: 300 }}
-                                    className="absolute bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 w-[94%] sm:w-[90%] max-w-md rounded-clay-lg p-4 sm:p-6 flex flex-col items-center text-center z-50 relative"
-                                    style={{ background: PLAYER_THEME.completionBg, border: PLAYER_THEME.completionBorder, backdropFilter: 'blur(20px)' }}
-                                >
-                                    <button
-                                        onClick={() => setShowCompletionCard(false)}
-                                        className="absolute top-4 right-4 p-1.5 rounded-clay-sm bg-surface-2 hover:clay-sunk text-text-muted hover:text-text-primary transition-colors cursor-pointer"
-                                    >
-                                        <X className="w-4 h-4" />
-                                    </button>
-                                    
-                                    <div className="w-14 h-14 rounded-full flex items-center justify-center mb-4" style={{ background: 'rgba(16,185,129,0.12)', border: '1px solid rgba(16,185,129,0.3)' }}>
-                                        <CheckCircle2 className="w-7 h-7 text-success" />
-                                    </div>
-                                    <h3 className="text-2xl font-black mb-1" style={{ color: PLAYER_THEME.text }}>Mission Complete!</h3>
-                                    <p className="text-sm font-bold mb-6 text-gold">+{xpEarned || 50} XP Earned</p>
-                                    <div className="flex gap-3 w-full">
-                                        <button
-                                            onClick={() => navigate(`/courses/${courseId}`)}
-                                            className="flex-1 py-3 px-4 rounded-clay text-sm font-semibold transition-colors"
-                                            style={{ background: PLAYER_THEME.completionBtnBg, border: `1px solid ${PLAYER_THEME.completionBtnBorder}`, color: PLAYER_THEME.completionBtnText }}
-                                        >
-                                            Overview
-                                        </button>
-                                        <button
-                                            onClick={handleNextLecture}
-                                            className="flex-[2] py-3 px-4 rounded-clay text-sm font-bold transition-all btn-esports"
-                                        >
-                                            {nextLecture ? '⚡ Continue' : '🏆 Finish Course'}
-                                        </button>
-                                    </div>
-                                </motion.div>
-                            )}
-                        </AnimatePresence>
-
-                        {/* Top Notification Banner */}
-                        <AnimatePresence>
-                            {showCompletionCard && (
-                                <motion.div
-                                    initial={{ y: -100, opacity: 0 }}
-                                    animate={{ y: 0, opacity: 1 }}
-                                    exit={{ y: -100, opacity: 0 }}
-                                    className="fixed top-6 left-1/2 -translate-x-1/2 z-[100] w-[92%] sm:w-full sm:max-w-md p-4 rounded-clay border flex items-center justify-between gap-4"
-                                    style={{
-                                        background: 'rgba(18, 21, 42, 0.95)',
-                                        borderColor: 'var(--color-primary)',
-                                        backdropFilter: 'blur(20px)',
-                                        boxShadow: '0 8px 32px rgba(0, 255, 128, 0.15)'
-                                    }}
-                                >
-                                    <div className="flex items-center gap-3">
-                                        <div className="w-9 h-9 rounded-clay-sm flex items-center justify-center bg-primary/10 border border-primary/20 shrink-0">
-                                            <CheckCircle2 className="w-5 h-5 text-primary animate-pulse" />
-                                        </div>
-                                        <div>
-                                            <h4 className="text-xs font-black text-white uppercase tracking-wider">Mission Complete!</h4>
-                                            <p className="text-[10px] font-bold text-[#f5a524]">+{xpEarned || 50} XP Earned</p>
-                                        </div>
-                                    </div>
-                                    <div className="flex items-center gap-2">
-                                        <button
-                                            onClick={handleNextLecture}
-                                            className="btn-esports text-[10px] py-1.5 px-3 shadow-[0_0_10px_rgba(0,255,128,0.2)] font-black uppercase tracking-wider cursor-pointer"
-                                        >
-                                            Continue ⚡
-                                        </button>
-                                        <button
-                                            onClick={() => setShowCompletionCard(false)}
-                                            className="p-1 rounded-clay-sm bg-surface-2 hover:clay-sunk text-text-muted hover:text-text-primary transition-colors cursor-pointer"
-                                        >
-                                            <X className="w-3.5 h-3.5" />
-                                        </button>
-                                    </div>
-                                </motion.div>
-                            )}
-                        </AnimatePresence>
                     </div>
                 )}
 
@@ -611,7 +549,7 @@ const PLAYER_THEME = {
                     </div>
 
                     {/* Tab Content */}
-                    <div className="flex-grow overflow-y-auto min-h-0 flex flex-col">
+                    <div data-lenis-prevent className="flex-grow overflow-y-auto min-h-0 flex flex-col">
                         {activeTab === 'timeline' && (
                             <TimelineSidebar
                                 allLectures={allLectures}

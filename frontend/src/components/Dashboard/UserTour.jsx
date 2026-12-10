@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, ChevronRight, ChevronLeft, CheckCircle2, Sparkles } from 'lucide-react';
+import { X, ChevronRight, ChevronLeft, CheckCircle2, Compass } from 'lucide-react';
 import useAuthStore from '../../store/useAuthStore';
 import api from '../../services/api';
 
@@ -238,7 +238,7 @@ const UserTour = () => {
                     <div className="flex items-center justify-between mb-3">
                         <div className="flex items-center gap-2">
                             <div className="w-8 h-8 rounded-clay-sm bg-primary/10 flex items-center justify-center text-primary">
-                                <Sparkles className="w-4 h-4" />
+                                <Compass className="w-4 h-4" />
                             </div>
                             <span className="text-[10px] font-black text-text-muted uppercase tracking-[0.2em]">
                                 Step {currentStep + 1} of {TOUR_STEPS.length}

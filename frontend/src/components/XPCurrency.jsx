@@ -27,9 +27,10 @@ const XPCurrency = ({ amount = 0, size = 'sm', sign = '', inline = true, classNa
             className={`${inline ? 'inline-flex' : 'flex'} items-center gap-1.5 font-mono font-bold tabular-nums ${text} text-gold ${className}`}
             aria-label={`${sign}${formatted} XP`}
         >
-            {/* The XP spark from the QuestXP mark — same shape, small. */}
-            <svg width={coin} height={coin} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="shrink-0">
-                <path d="M12 1.5c1.2 6.7 2.6 8.1 9.3 9.3-6.7 1.2-8.1 2.6-9.3 9.3-1.2-6.7-2.6-8.1-9.3-9.3 6.7-1.2 8.1-2.6 9.3-9.3z" />
+            {/* XP coin emblem */}
+            <svg width={coin} height={coin} viewBox="0 0 24 24" fill="none" aria-hidden="true" className="shrink-0">
+                <circle cx="12" cy="12" r="9" fill="currentColor" fillOpacity="0.18" stroke="currentColor" strokeWidth="2.4" />
+                <circle cx="12" cy="12" r="3.2" fill="currentColor" />
             </svg>
             <span>{sign}{formatted}</span>
         </span>

@@ -26,16 +26,19 @@ const useGamificationStore = create((set, get) => ({
         badges: profileData.badges ?? []
     }),
 
-    applyAward: (award) => {
+    applyAward: (award, options = {}) => {
         if (award.duplicate) return;
 
+        const { showToast = true } = options;
         const { addXPToast, triggerLevelUp } = get();
 
         // Update core XP
         if (award.xpEarned > 0) {
             set((state) => ({ totalXP: award.totalXP ?? Math.max(0, state.totalXP + award.xpEarned) }));
-            // Add Toast
-            addXPToast(award.xpEarned, award.actionLabel || award.actionType || 'Bonus XP', award.multiplier || 1);
+            // Add Toast unless the caller presents its own unified completion notice
+            if (showToast) {
+                addXPToast(award.xpEarned, award.actionLabel || award.actionType || 'Bonus XP', award.multiplier || 1);
+            }
         }
 
         // T014: Handle level up

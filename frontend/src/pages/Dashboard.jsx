@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { useSearchParams, Link, useNavigate } from 'react-router-dom';
-import { Flame, Trophy, Plus, ChevronRight, Trash2, Target, MessageSquare, Share2, Copy, Layout, Sparkles, Clock, Info, X, Users, BookOpen, Zap } from 'lucide-react';
+import { Flame, Trophy, Plus, ChevronRight, Trash2, Target, MessageSquare, Share2, Copy, Layout, Clock, Info, X, Users, BookOpen, Zap } from 'lucide-react';
 import toast from 'react-hot-toast';
 import useAuthStore from '../store/useAuthStore';
 import useGamificationStore from '../store/useGamificationStore';
@@ -285,7 +285,7 @@ const Dashboard = () => {
             id: 'granular-roadmap-v2',
             title: 'Granular Roadmap Control',
             description: 'Total control over your study plan. Select specific sections or individual videos to generate a roadmap tailored exactly to what you need to learn.',
-            icon: <Sparkles className="w-5 h-5 text-primary" />,
+            icon: <Target className="w-5 h-5 text-primary" />,
             date: 'New',
             toast: {
                 msg: "New: Granular Roadmap Control! Select individual videos for your plan. 🎯",
@@ -785,7 +785,7 @@ const Dashboard = () => {
                             { title: 'Study 15 min', xp: 50, icon: Clock },
                             { title: 'Complete a quiz', xp: 100, icon: Trophy },
                             { title: 'Deep focus · 1hr', xp: 50, icon: Zap },
-                            { title: 'Hyper learner · 3hr', xp: 200, icon: Sparkles },
+                            { title: 'Hyper learner · 3hr', xp: 200, icon: Flame },
                         ].map(q => (
                             <div key={q.title} className="shrink-0 clay-sm flex items-center gap-2.5 pl-2 pr-3 h-10 rounded-clay text-xs font-bold text-text-secondary whitespace-nowrap">
                                 <div className="clay-sunk w-6 h-6 rounded-clay flex items-center justify-center text-primary shrink-0">

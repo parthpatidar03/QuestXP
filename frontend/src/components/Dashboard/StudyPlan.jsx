@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import { 
     ChevronRight, 
     Trophy, 
-    Sparkles, 
     Layout,
     Clock,
     Target
@@ -88,7 +87,7 @@ const StudyPlan = ({ courseId, onOpenSetup }) => {
                 {/* Center: Details */}
                 <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 mb-2">
-                        <Sparkles className="w-4 h-4 text-primary" />
+                        <Target className="w-4 h-4 text-primary" />
                         <span className="text-[10px] font-black text-primary uppercase tracking-[0.2em]">Active Journey</span>
                     </div>
                     <h3 className="text-xl font-black text-text-primary mb-3 tracking-tight truncate">

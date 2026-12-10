@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Calendar, Clock, X, Loader2, Sparkles, Target } from 'lucide-react';
+import { Calendar, Clock, X, Loader2, Target } from 'lucide-react';
 import api from '../../services/api';
 
 const SetupPlanModal = ({ courseId, isOpen, onClose, onPlanGenerated }) => {
@@ -147,7 +147,7 @@ const SetupPlanModal = ({ courseId, isOpen, onClose, onPlanGenerated }) => {
                             <Loader2 className="w-5 h-5 animate-spin" />
                         ) : (
                             <>
-                                <Sparkles className="w-5 h-5" />
+                                <Calendar className="w-5 h-5" />
                                 Generate AI Plan
                             </>
                         )}

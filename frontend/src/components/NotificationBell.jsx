@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Bell, X, Trophy, Zap, Flame, Star, Sparkles, BookOpen, PartyPopper, Send } from 'lucide-react';
+import { Bell, X, Trophy, Zap, Flame, Star, BookOpen, PartyPopper, Send } from 'lucide-react';
 import { requestNotificationPermission, onMessageListener } from '../services/firebase';
 
 const STORAGE_KEY = 'questxp_notifications';
@@ -108,7 +108,8 @@ const ICON_MAP = {
     trophy: <Trophy className="w-4 h-4 text-gold" />,
     flame: <Flame className="w-4 h-4 text-warning" />,
     star: <Star className="w-4 h-4 text-gold" />,
-    sparkles: <Sparkles className="w-4 h-4 text-primary" />,
+    bell: <Bell className="w-4 h-4 text-primary" />,
+    sparkles: <Bell className="w-4 h-4 text-primary" />,
     book: <BookOpen className="w-4 h-4 text-primary" />,
 };
 
@@ -334,7 +335,7 @@ export default function NotificationBell({ profile, user }) {
                                     className={`flex gap-3 px-4 py-3 border-b border-border/50 transition-colors ${!seenIds.has(n.id) ? 'bg-primary/5' : 'hover:bg-surface-2/30'}`}
                                 >
                                     <div className="w-8 h-8 rounded-clay-sm clay-sunk flex items-center justify-center shrink-0 mt-0.5">
-                                        {ICON_MAP[n.icon] || ICON_MAP.sparkles}
+                                        {ICON_MAP[n.icon] || ICON_MAP.bell}
                                     </div>
                                     <div className="flex-1 min-w-0">
                                         <p className="text-xs font-bold text-text-primary leading-tight">{n.title}</p>

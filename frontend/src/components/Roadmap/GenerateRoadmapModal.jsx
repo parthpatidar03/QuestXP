@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
-import { X, Calendar, Clock, BookOpen, AlertCircle, Sparkles, ChevronDown, ChevronRight, Check, Zap, Info, Trash2 } from 'lucide-react';
+import { X, Calendar, Clock, BookOpen, AlertCircle, Map, ChevronDown, ChevronRight, Check, Zap, Info, Trash2 } from 'lucide-react';
 import { format } from 'date-fns';
 import api from '../../services/api';
 import { generateRoadmap } from '../../services/roadmapApi';
@@ -174,7 +174,7 @@ const GenerateRoadmapModal = ({ isOpen, onClose, onGenerated, courseId = null, o
                 <div className="p-6 border-b border-border flex items-center justify-between bg-surface-2">
                     <div className="flex items-center gap-3">
                         <div className="w-10 h-10 rounded-clay bg-primary/10 text-primary flex items-center justify-center">
-                            <Sparkles className="w-5 h-5" />
+                            <Map className="w-5 h-5" />
                         </div>
                         <div>
                             <h2 className="text-xl font-bold text-text-primary">Mastery Roadmap</h2>
@@ -436,7 +436,7 @@ const GenerateRoadmapModal = ({ isOpen, onClose, onGenerated, courseId = null, o
                             <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
                         ) : (
                             <>
-                                <Sparkles className="w-4 h-4" />
+                                <Zap className="w-4 h-4" />
                                 GENERATE ADAPTIVE PLAN
                             </>
                         )}

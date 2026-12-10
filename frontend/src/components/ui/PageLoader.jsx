@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Sparkles, BrainCircuit, Rocket, Target, BookOpen, Lightbulb } from 'lucide-react';
+import { Compass, BrainCircuit, Rocket, Target, BookOpen, Lightbulb } from 'lucide-react';
 
 const LOADING_STATES = [
     { text: "Igniting learning engines...", icon: Rocket },
@@ -8,7 +8,7 @@ const LOADING_STATES = [
     { text: "Connecting scattered nodes...", icon: Target },
     { text: "Compiling syllabus...", icon: BookOpen },
     { text: "Unlocking new insights...", icon: Lightbulb },
-    { text: "Preparing your roadmap...", icon: Sparkles },
+    { text: "Preparing your roadmap...", icon: Compass },
     { text: "Operating at completion speed...", icon: Rocket },
 ];
 

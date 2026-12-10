@@ -9,7 +9,6 @@ import {
     Menu,
     X,
     CheckCircle2,
-    Sparkles,
     Trophy,
     ShieldCheck,
     Bell,
@@ -17,6 +16,7 @@ import {
     Play,
     ListChecks,
     Flame,
+    Smartphone,
 } from 'lucide-react';
 import FeedbackModal from '../components/FeedbackModal';
 import LaunchVideo from '../components/Landing/LaunchVideo';
@@ -581,7 +581,7 @@ const LandingPage = () => {
                     <div className="clay rounded-clay-xl p-8 sm:p-12 grid lg:grid-cols-2 gap-10 items-center">
                         <Reveal y={30}>
                             <div className="clay-sunk-sm inline-flex items-center gap-2 px-3.5 py-2 rounded-full mb-6 text-xs font-bold text-primary uppercase tracking-widest">
-                                <Sparkles className="w-4 h-4" />
+                                <Smartphone className="w-4 h-4" />
                                 Study anywhere
                             </div>
                             <h2 className="text-3xl sm:text-4xl font-display font-bold text-text-primary mb-4 leading-[1.1]">
@@ -647,9 +647,6 @@ const LandingPage = () => {
                                     key={idx}
                                     className="clay clay-interactive p-7 rounded-clay-lg group/card w-[280px] md:w-[320px] aspect-square flex flex-col justify-between shrink-0 mx-3"
                                 >
-                                    <div className="absolute top-0 right-0 p-5 opacity-20 group-hover/card:opacity-40 transition-opacity">
-                                        <Sparkles className="w-7 h-7 text-primary" />
-                                    </div>
                                     <p className="text-text-primary text-base font-semibold leading-relaxed mb-8 relative z-10">
                                         &quot;{t.text}&quot;
                                     </p>

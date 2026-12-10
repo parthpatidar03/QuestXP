@@ -12,7 +12,6 @@ import {
     Plus, 
     Minus,
     ArrowLeft,
-    Sparkles,
     Layout,
     Play,
     MinusCircle,
@@ -871,7 +870,7 @@ const Roadmap = () => {
                             }}
                             className="px-8 py-4 rounded-clay-lg bg-primary text-white font-black text-sm hover:bg-primary-hover transition-all shadow-primary/20 flex items-center gap-3"
                         >
-                            <Sparkles className="w-4 h-4" />
+                            <Plus className="w-4 h-4" />
                             CREATE MY ROADMAP
                         </button>
                     </div>
